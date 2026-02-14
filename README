@@ -1,0 +1,51 @@
+# promanager
+
+Um pacote Python para gerenciamento de tarefas e listas de tarefas com funcionalidade simples e eficiente.
+
+## Funcionalidades
+
+-   **Gerenciamento de Tarefas**: Criar e gerenciar tarefas individuais com títulos, descrições, prioridades e status de conclusão
+-   **Listas de Tarefas**: Organizar tarefas em listas com capacidades de gerenciamento em grupo
+-   **Rastreamento de Status**: Suporte para múltiplos status de tarefas (concluída, não concluída, neutra, personalizada)
+-   **Operações de Tarefas**: Marcar tarefas como concluídas/não concluídas, inverter status, copiar e editar atributos
+-   **Operações de Lista**: Ordenar, filtrar, pesquisar, randomizar e substituir tarefas dentro de listas
+-   **Segurança de Tipo**: Validação e verificação de tipo integradas
+
+## Instalação
+
+```bash
+pip install promanager
+```
+
+## Início Rápido
+
+```python
+import promanager as pmg
+
+# Criar uma tarefa
+task = pmg.Task('Comprar mantimentos', priority=3)
+task.mark(True)  # Marcar como concluída
+
+# Criar uma lista de tarefas
+task2 = pmg.Task('Limpar casa', priority=2)
+task_list = pmg.TaskList(task, task2, title='Minhas Tarefas')
+
+# Acessar tarefas
+print(task_list[0].title)  # 'Comprar mantimentos'
+
+# Pesquisar tarefas
+index = task_list.search('priority', 2)
+
+# Ordenar tarefas
+task_list.sort(key='priority', reverse=True)
+```
+
+## Constantes
+
+-   `UNCOMPLETED` (0b00): Tarefa não concluída
+-   `COMPLETED` (0b01): Tarefa concluída
+-   `NEUTRAL` (0b10): Tarefa em progresso
+
+## Documentação
+
+Consulte os docstrings do código-fonte para informações detalhadas sobre cada classe e método.
